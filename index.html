@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tinubu: Before and After — Commodity Price Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Tinubu: Before and After</h1>
+        <p class="subtitle">Comparing Nigerian commodity prices before May 29, 2023 against current figures</p>
+      </div>
+      <span id="last-updated" class="badge">Loading date...</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-panel" aria-label="Filter and select commodities">
+      <div class="control-group">
+        <label for="commodity-select">Select Commodity</label>
+        <select id="commodity-select">
+          <option value="">-- Choose a commodity --</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="search-input">Search</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search e.g. Petrol, Rice, USD..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="control-group category-group">
+        <span class="group-label">Category</span>
+        <div id="category-filters" class="category-pills" role="group" aria-label="Filter by category">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="featured-comparison" class="featured-section" aria-live="polite">
+      <!-- Selected commodity detailed comparison renders here -->
+    </section>
+
+    <section class="all-items-section">
+      <div class="section-heading">
+        <h2>All Tracked Commodities</h2>
+        <span id="results-count" class="muted-text"></span>
+      </div>
+      <div id="commodities-grid" class="commodities-grid">
+        <!-- Matching commodity cards render here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Baseline reference: Pre-May 29, 2023 (inauguration date). Figures reflect official statistical/regulatory reports and optional live FX data.</p>
+      <p>Medical and surgical figures represent standard public and private facility benchmarks and vary by city and hospital tier.</p>
+    </div>
+
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
